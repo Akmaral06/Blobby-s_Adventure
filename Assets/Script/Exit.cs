@@ -5,10 +5,13 @@ using UnityEngine.SceneManagement;
 public class Exit : MonoBehaviour
 {
     public string nextScene = "Level2";
-    public int nextLevelNumber = 2;     
+    public int nextLevelNumber = 2;
     public int coinsNeeded = 3;
     public Animator gateAnimator;
     public AudioClip winClip;
+
+    [Header("Juice")]
+    public GameObject winFx;
 
     private Player2D player;
     private AudioSource src;
@@ -43,6 +46,9 @@ public class Exit : MonoBehaviour
         if (!data.unlockedLevels.Contains(nextLevelNumber))
             data.unlockedLevels.Add(nextLevelNumber);
         SaveManager.Save(data);
+
+        if (winFx != null)
+            Instantiate(winFx, transform.position, Quaternion.identity);
 
         if (src != null && winClip != null)
             SFX.Play(src, winClip);

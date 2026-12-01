@@ -13,7 +13,7 @@ AudioMixerSnapshotController:
     62422e3362092449fb7ee3846b6ba3dd: 0
     59f62a461c2a14afbb7cb276147c919c: 800
     84cefab82af244b86a219fb56a9709d4: 0
-    e7a917d8b3be64182b509b13ff6f388a: -15
+    e7a917d8b3be64182b509b13ff6f388a: -15.000006
   m_TransitionOverrides: {}
 --- !u!243 &-805459290566611577
 AudioMixerGroupController:
@@ -66,7 +66,7 @@ AudioMixerController:
   - {fileID: -1988356748206973231}
   m_StartSnapshot: {fileID: 24500006}
   m_SuspendThreshold: -80
-  m_EnableSuspend: 1
+  m_EnableSuspend: 0
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: e7a917d8b3be64182b509b13ff6f388a
@@ -80,7 +80,7 @@ AudioMixerController:
     - 7a65be60d654c4352af5321648e33e4d
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 24500006}
+  m_TargetSnapshot: {fileID: -1988356748206973231}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0

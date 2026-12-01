@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 323270016578095878}
   - component: {fileID: 7509420467987906848}
   - component: {fileID: 6957660222937780272}
+  - component: {fileID: 8922513080319648623}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Enemy
@@ -64,7 +65,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: fb04bb1d381d7437db711ad5ffd3be96, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -308,6 +309,8 @@ MonoBehaviour:
   hitClip: {fileID: 8300000, guid: 2f2ec0a5e788c439f897ae0cecdac85d, type: 3}
   winClip: {fileID: 8300000, guid: 7dfa7067041fe437f9245bbb2b4da240, type: 3}
   nextScene: Win
+  hitFx: {fileID: 5660453153314195470, guid: 6a0475552eb544653b9bc495221eb199, type: 3}
+  deathFx: {fileID: 2834106539125093259, guid: d96a576791ae4491ab201457b6ff36be, type: 3}
 --- !u!114 &6957660222937780272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -333,3 +336,17 @@ MonoBehaviour:
   restPhase2: 1.8
   fanSpeed: 6
   windUpClip: {fileID: 8300000, guid: f2c0b7c23aae34537b04a362286bf40e, type: 3}
+--- !u!114 &8922513080319648623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7571947918368515443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e03b3f7e2a24b4754afda915d9a23a12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.12

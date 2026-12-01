@@ -12,8 +12,13 @@ public class BossHealth : MonoBehaviour
     public AudioClip winClip;
     public string nextScene = "Win";
 
+    [Header("Juice")]
+    public GameObject hitFx;
+    public GameObject deathFx;
+
     private SpriteRenderer sr;
     private AudioSource src;
+    private SpriteFlash flash;
     private bool dead;
 
     public bool Phase2 { get { return hp <= maxHp / 2; } }
@@ -23,6 +28,7 @@ public class BossHealth : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         src = GetComponent<AudioSource>();
+        flash = GetComponent<SpriteFlash>();
         hp = maxHp;
     }
 
@@ -33,17 +39,18 @@ public class BossHealth : MonoBehaviour
         hp -= dmg;
         if (hpBar != null) hpBar.value = Mathf.Max(hp, 0);
         SFX.Play(src, hitClip);
-        StartCoroutine(Flash());
+
+        if (hitFx != null)
+            Instantiate(hitFx, transform.position, Quaternion.identity);
+        if (flash != null)
+            flash.Flash();
+        if (CameraFollow.Instance != null)
+            CameraFollow.Instance.Shake(0.2f, 0.12f);
+        if (HitStop.Instance != null)
+            HitStop.Instance.Do(0.05f);
 
         if (hp <= 0)
             StartCoroutine(Die());
-    }
-
-    IEnumerator Flash()
-    {
-        sr.color = Color.red;
-        yield return new WaitForSeconds(0.1f);
-        if (!dead) sr.color = Color.white;
     }
 
     IEnumerator Die()
@@ -51,6 +58,9 @@ public class BossHealth : MonoBehaviour
         dead = true;
         sr.color = Color.gray;
         SFX.Play(src, winClip);
+
+        if (deathFx != null)
+            Instantiate(deathFx, transform.position, Quaternion.identity);
 
         foreach (Hazard h in FindObjectsByType<Hazard>(FindObjectsSortMode.None))
             Destroy(h.gameObject);

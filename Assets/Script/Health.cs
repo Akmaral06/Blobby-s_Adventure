@@ -12,16 +12,22 @@ public class Health : MonoBehaviour
     public AudioClip healClip;
     public AudioClip deathClip;
 
+    [Header("Juice")]
+    public GameObject hitFx;
+    public GameObject deathFx;
+
     public int hp { get; private set; }
 
     private bool invincible;
     private SpriteRenderer sr;
     private AudioSource src;
+    private SpriteFlash flash;
 
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
         src = GetComponent<AudioSource>();
+        flash = GetComponent<SpriteFlash>();
     }
 
     void Start()
@@ -36,6 +42,15 @@ public class Health : MonoBehaviour
         hp -= dmg;
         Debug.Log("HP: " + hp);
         SFX.Play(src, hurtClip);
+
+        if (hitFx != null)
+            Instantiate(hitFx, transform.position, Quaternion.identity);
+        if (flash != null)
+            flash.Flash();
+        if (CameraFollow.Instance != null)
+            CameraFollow.Instance.Shake(0.15f, 0.08f);
+        if (HitStop.Instance != null)
+            HitStop.Instance.Do(0.05f);
 
         if (hp <= 0)
         {
@@ -69,6 +84,10 @@ public class Health : MonoBehaviour
     {
         Debug.Log("GAME OVER");
         SFX.Play(src, deathClip);
+
+        if (deathFx != null)
+            Instantiate(deathFx, transform.position, Quaternion.identity);
+
         Invoke(nameof(ReloadScene), 1f);
     }
 

@@ -12,6 +12,10 @@ public class Player2D : MonoBehaviour
     public AudioClip coinClip;
     public AudioClip loseClip;
 
+    [Header("Juice")]
+    public GameObject pickupFx;
+    public GameObject dustFx;
+
     public int coins { get; private set; }
 
     private Rigidbody2D rb;
@@ -78,6 +82,9 @@ public class Player2D : MonoBehaviour
             Destroy(other.gameObject);
             coins++;
             SFX.Play(src, coinClip);
+
+            if (pickupFx != null)
+                Instantiate(pickupFx, other.transform.position, Quaternion.identity);
         }
     }
 
@@ -85,8 +92,12 @@ public class Player2D : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Ground"))
         {
+            bool wasAirborne = groundContacts == 0;
             groundContacts++;
             onGround = true;
+
+            if (wasAirborne && dustFx != null)
+                Instantiate(dustFx, transform.position, Quaternion.identity);
         }
 
         if (other.gameObject.CompareTag("Enemy"))
