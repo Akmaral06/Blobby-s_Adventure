@@ -25,3 +25,10 @@
 17.11.2026 -  With Claude's help, found and fixed bugs: the patrol enemy only walked in one direction (issue with Transform-based waypoints), the boss's HP bar wasn't updating (the UI reference couldn't be saved on the prefab), and the volume slider didn't respond to touch (it was overlapped by other UI elements).
 
 18.11.2026 -  Pasted and tested all the code in Unity myself, through a regular chat, not through an autonomous AI agent working inside the project.
+
+
+01.12.2026 
+- Bug: Post-processing effects not showing
+- Set up a Volume (Bloom, Color Adjustments, Vignette) with a profile, but nothing appeared in-game. Cause: the "Post Processing" checkbox was disabled in the Main Camera's Rendering settings. Enabling it fixed the issue immediately.
+- Bug: Xcode build folder tracked by git again
+- The buil/ folder (Xcode build output) showed up as untracked again and risked failing the push due to GitHub's 100MB file size limit. Re-added buil/ to .gitignore before committing.
