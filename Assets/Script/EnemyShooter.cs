@@ -90,7 +90,7 @@ public class EnemyShooter : MonoBehaviour
 
         float dir = sr.flipX ? 1f : -1f;
         Vector3 pos = transform.position + new Vector3(dir * stats.muzzleOffset.x, stats.muzzleOffset.y, 0f);
-        GameObject bullet = Instantiate(stats.bulletPrefab, pos, Quaternion.identity);
+        GameObject bullet = ObjectPool.Instance.Get(stats.bulletPrefab, pos, Quaternion.identity);
         bullet.GetComponent<EnemyBullet>().direction = dir;
 
         if (src != null && stats.shootClip != null)

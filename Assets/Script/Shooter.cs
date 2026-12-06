@@ -27,7 +27,7 @@ public class Shooter : MonoBehaviour
         float dir = sr.flipX ? -1f : 1f;      
 
         Vector3 pos = transform.position + new Vector3(dir * offset.x, offset.y, 0f);
-        GameObject bullet = Instantiate(bulletPrefab, pos, Quaternion.identity);
+        GameObject bullet = ObjectPool.Instance.Get(bulletPrefab, pos, Quaternion.identity);
         bullet.GetComponent<Bullet>().direction = dir;   
 
         if (src != null && shootClip != null)

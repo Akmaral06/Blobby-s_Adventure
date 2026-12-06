@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -6,10 +7,23 @@ public class Bullet : MonoBehaviour
     public float direction = 1f;
     public int damage = 1;
 
-    void Start()
+    private Coroutine releaseRoutine;
+
+    void OnEnable()
     {
         GetComponent<Rigidbody2D>().linearVelocity = new Vector2(direction * speed, 0f);
-        Destroy(gameObject, 3f);
+        releaseRoutine = StartCoroutine(ReleaseAfter(3f));
+    }
+
+    void OnDisable()
+    {
+        if (releaseRoutine != null) StopCoroutine(releaseRoutine);
+    }
+
+    IEnumerator ReleaseAfter(float t)
+    {
+        yield return new WaitForSeconds(t);
+        ObjectPool.Instance.Release(gameObject);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -20,18 +34,18 @@ public class Bullet : MonoBehaviour
         if (boss != null)
         {
             boss.TakeDamage(damage);
-            Destroy(gameObject);
+            ObjectPool.Instance.Release(gameObject);
             return;
         }
 
         if (other.CompareTag("Enemy"))
         {
             Destroy(other.gameObject);
-            Destroy(gameObject);
+            ObjectPool.Instance.Release(gameObject);
             return;
         }
 
         if (other.CompareTag("Ground"))
-            Destroy(gameObject);
+            ObjectPool.Instance.Release(gameObject);
     }
 }
