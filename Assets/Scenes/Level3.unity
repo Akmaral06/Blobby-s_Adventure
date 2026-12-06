@@ -615,6 +615,7 @@ GameObject:
   - component: {fileID: 218125291}
   - component: {fileID: 218125293}
   - component: {fileID: 218125292}
+  - component: {fileID: 218125294}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -741,6 +742,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 218125290}
   m_CullTransparentMesh: 1
+--- !u!114 &218125294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218125290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c714c4feeb1a84c13b825cf89467c2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: resume_button
 --- !u!1 &230629637
 GameObject:
   m_ObjectHideFlags: 0
@@ -1147,6 +1161,7 @@ GameObject:
   - component: {fileID: 504725358}
   - component: {fileID: 504725360}
   - component: {fileID: 504725359}
+  - component: {fileID: 504725361}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1273,6 +1288,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 504725357}
   m_CullTransparentMesh: 1
+--- !u!114 &504725361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504725357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c714c4feeb1a84c13b825cf89467c2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: menu_button
 --- !u!1 &509478328
 GameObject:
   m_ObjectHideFlags: 0
@@ -4853,6 +4881,7 @@ GameObject:
   - component: {fileID: 2019362110}
   - component: {fileID: 2019362112}
   - component: {fileID: 2019362111}
+  - component: {fileID: 2019362113}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4979,6 +5008,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2019362109}
   m_CullTransparentMesh: 1
+--- !u!114 &2019362113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019362109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c714c4feeb1a84c13b825cf89467c2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: restart_button
 --- !u!1 &2044799988
 GameObject:
   m_ObjectHideFlags: 0

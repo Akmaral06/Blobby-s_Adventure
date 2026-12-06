@@ -32,3 +32,27 @@
 - Set up a Volume (Bloom, Color Adjustments, Vignette) with a profile, but nothing appeared in-game. Cause: the "Post Processing" checkbox was disabled in the Main Camera's Rendering settings. Enabling it fixed the issue immediately.
 - Bug: Xcode build folder tracked by git again
 - The buil/ folder (Xcode build output) showed up as untracked again and risked failing the push due to GitHub's 100MB file size limit. Re-added buil/ to .gitignore before committing.
+
+# Decisions Log — Blobby's Adventure (Release Sprint)
+
+Agent wrote AdManager.cs with Google's official test ad unit IDs. 
+
+UI bug: duplicated a button to make "Watch Ad for Bonus" and the old OnClick listener (ResetProgress.ShowConfirm) stayed attached. Button triggered the wrong action. Fixed by removing the leftover OnClick entry in Inspector.
+
+Rewarded ad failed to load on Android emulator with "Unable to obtain a JavascriptEngine" error. Diagnosed as a missing Google Play Services/WebView issue on "Google APIs"-only emulator images, not a code bug.
+
+Tried creating a Google Play emulator image to fix the ad rendering issue. Found that Apple Silicon Macs only support ARM64 emulators, and Google does not provide Google Play images for ARM64 — only x86/x86_64. Had to find another testing method instead of fighting this.
+
+Tried Appetize.io (cloud emulator) as a workaround. Failed with INSTALL_FAILED_NO_MATCHING_ABIS because my APK is ARM64-only and Appetize's servers are x86_64. Confirmed this path was a dead end and moved on.
+
+Pivoted to Firebase Test Lab (real physical Android devices in Google's cloud) instead of emulators. Ran a Robo Test on a Pixel 5 — passed, and the banner ad screenshot confirmed real-device ad rendering works correctly.
+
+Before building the signed .aab, checked that the keystore file was not tracked by git. It wasn't, but .gitignore didn't explicitly list *.keystore/*.jks yet — added those rules as a safety net.
+
+Set Scripting Backend to IL2CPP and Target Architectures to ARM64-only in Player Settings, per the assignment's build requirements. Also set Bundle Version Code and connected the existing release keystore through Publishing Settings.
+
+Needed a font that supports Kazakh letters (ә ғ қ ң ө ұ ү һ і). Agent suggested Noto Sans.
+
+Built a simple LocalizationManager (dictionary of keys per language) + LocalizedText component pattern, instead of a more complex localization package, since the game only has a small, fixed set of UI strings across 3 languages.
+
+Added store page draft (name, descriptions, icon, feature graphic) based on actual gameplay features, double-checked the text matched what the game actually does before finalizing.

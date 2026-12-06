@@ -3,17 +3,14 @@ using TMPro;
 
 public class FPSCounter : MonoBehaviour
 {
-    public TMP_Text text;
-    private float timer;
+    public TextMeshProUGUI fpsText;
+    private float deltaTime;
 
     void Update()
     {
-        timer += Time.unscaledDeltaTime;
-        if (timer >= 0.5f)
-        {
-            float fps = 1f / Time.unscaledDeltaTime;
-            text.text = Mathf.RoundToInt(fps) + " FPS";
-            timer = 0f;
-        }
+        deltaTime += (Time.unscaledDeltaTime - deltaTime) * 0.1f;
+        float fps = 1.0f / deltaTime;
+        if (fpsText != null)
+            fpsText.text = Mathf.Ceil(fps).ToString() + " FPS";
     }
 }

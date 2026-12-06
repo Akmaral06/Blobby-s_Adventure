@@ -52,6 +52,10 @@ public class Exit : MonoBehaviour
 
         if (src != null && winClip != null)
             SFX.Play(src, winClip);
+
+        if (AdManager.Instance != null)
+            AdManager.Instance.ShowInterstitialBetweenLevels();
+
         yield return new WaitForSeconds(0.5f);
         SceneManager.LoadScene(nextScene);
     }

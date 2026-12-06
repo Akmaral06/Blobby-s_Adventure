@@ -31,9 +31,18 @@ public class Health : MonoBehaviour
     }
 
     void Start()
+{
+    hp = stats.maxHp;
+
+    SaveData data = SaveManager.Load();
+    if (data.extraLifeBonus)
     {
-        hp = stats.maxHp;
+        hp = stats.maxHp + 1;
+        data.extraLifeBonus = false;
+        SaveManager.Save(data);
+        Debug.Log("[Health] Bonus HP applied: " + hp);
     }
+}
 
     public void TakeDamage(int dmg)
     {

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-
 [System.Serializable]
 public class SaveData
 {
@@ -8,4 +7,6 @@ public class SaveData
     public List<int> unlockedLevels = new List<int> { 1 };
     public float musicVolume = 0.15f;
     public float sfxVolume = 1f;
+    public bool extraLifeBonus = false;
+    public int language = 0; 
 }

@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 55071843}
   - component: {fileID: 55071845}
   - component: {fileID: 55071844}
+  - component: {fileID: 55071846}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -256,6 +257,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 55071842}
   m_CullTransparentMesh: 1
+--- !u!114 &55071846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55071842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c714c4feeb1a84c13b825cf89467c2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: resume_button
 --- !u!1 &61877308
 GameObject:
   m_ObjectHideFlags: 0
@@ -267,6 +281,7 @@ GameObject:
   - component: {fileID: 61877309}
   - component: {fileID: 61877311}
   - component: {fileID: 61877310}
+  - component: {fileID: 61877312}
   m_Layer: 5
   m_Name: CoinText
   m_TagString: Untagged
@@ -393,6 +408,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 61877308}
   m_CullTransparentMesh: 1
+--- !u!114 &61877312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 61877308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c714c4feeb1a84c13b825cf89467c2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: coins_label
 --- !u!1 &117174192
 GameObject:
   m_ObjectHideFlags: 0
@@ -734,6 +762,7 @@ GameObject:
   - component: {fileID: 194763995}
   - component: {fileID: 194763997}
   - component: {fileID: 194763996}
+  - component: {fileID: 194763998}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -860,6 +889,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 194763994}
   m_CullTransparentMesh: 1
+--- !u!114 &194763998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194763994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c714c4feeb1a84c13b825cf89467c2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: restart_button
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -1137,7 +1179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02f83ce13339b4786a3837fb3baf983b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPSCounter
-  text: {fileID: 320663673}
+  fpsText: {fileID: 320663673}
 --- !u!1 &342483368
 GameObject:
   m_ObjectHideFlags: 0
@@ -5678,6 +5720,7 @@ GameObject:
   - component: {fileID: 1921567443}
   - component: {fileID: 1921567445}
   - component: {fileID: 1921567444}
+  - component: {fileID: 1921567446}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -5804,6 +5847,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1921567442}
   m_CullTransparentMesh: 1
+--- !u!114 &1921567446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921567442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c714c4feeb1a84c13b825cf89467c2f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: menu_button
 --- !u!1 &1947323881
 GameObject:
   m_ObjectHideFlags: 0
