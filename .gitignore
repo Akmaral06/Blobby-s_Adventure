@@ -114,3 +114,5 @@ bui/
 bui_BackUpThisFolder_ButDontShipItWithYourGame/
 buil/
 folder/
+*.keystore
+*.jks
